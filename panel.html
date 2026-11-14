@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Confirmaciones | XV Sophie</title>
+<meta name="theme-color" content="#fbf5ee">
+<!-- Vista previa al compartir -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-sophie/panel.html">
+<meta property="og:title" content="Confirmaciones | XV Sophie">
+<meta property="og:description" content="Panel privado de confirmaciones de los XV años de Sophie.">
+<meta property="og:image" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-sophie/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  /* Página privada para la familia: no aparece en la invitación */
+  body { background: var(--crema); }
+  .panel {
+    max-width: 920px; margin: 0 auto; padding: 0 16px 60px;
+    font-family: var(--f-sans); color: var(--texto);
+  }
+  .panel-cabecera { position: relative; text-align: center; padding-top: 0; }
+  .panel-cabecera .faroles { width: min(100%, 420px); margin: -6% auto -40px; }
+  .panel-cabecera .nombre { font-size: clamp(64px, 16vw, 96px); }
+  .panel-cabecera h1 {
+    font: 600 15px var(--f-sans); letter-spacing: .3em; text-transform: uppercase;
+    color: var(--oliva); margin-top: 4px; padding-left: .3em;
+  }
+  .panel h2 {
+    font-size: 15px; font-family: var(--f-sans); font-weight: 500; letter-spacing: .18em;
+    text-align: left; padding: 0; margin: 44px 0 14px; color: var(--oliva);
+  }
+
+  .entrar {
+    max-width: 360px; margin: 34px auto 0; padding: 30px 24px;
+    background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.4); border-radius: 22px;
+    display: grid; gap: 14px; text-align: left;
+  }
+  .entrar label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--texto-suave); }
+  .entrar input {
+    width: 100%; margin-top: 6px; padding: 12px 14px; font: 16px var(--f-sans);
+    border: 1px solid rgba(184,154,94,.6); border-radius: 12px; background: var(--papel); color: var(--texto);
+  }
+  .entrar .boton { margin-top: 4px; justify-self: center; }
+  .aviso { font-size: 14px; line-height: 1.5; color: #a2456f; text-align: center; }
+
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 28px; }
+  .barra p { font-size: 13px; color: var(--texto-suave); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button {
+    background: rgba(255,255,255,.7); border: 1px solid rgba(77,81,25,.3); color: var(--oliva);
+    font: 12px var(--f-sans); letter-spacing: .1em; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .chips button[aria-pressed="true"] { background: var(--oliva); border-color: var(--oliva); color: var(--crema); }
+
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .cifra {
+    background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.4);
+    border-radius: 120px 120px 16px 16px; padding: 22px 10px 16px; text-align: center;
+  }
+  .cifra strong { display: block; font: 500 46px/1 var(--f-serif); color: var(--marino); }
+  .cifra.si strong { color: var(--oliva); }
+  .cifra.no strong { color: var(--malva); }
+  .cifra span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); }
+
+  .tabla-caja { overflow-x: auto; margin-top: 14px; background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.35); border-radius: 16px; }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--texto); }
+  .tabla th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); padding: 12px; border-bottom: 1px solid rgba(184,154,94,.45); white-space: nowrap; }
+  .tabla td { padding: 12px; border-bottom: 1px solid rgba(184,154,94,.2); vertical-align: top; }
+  .tabla tr:last-child td { border-bottom: 0; }
+  .tabla .num { text-align: center; font-variant-numeric: tabular-nums; }
+  .estado { display: inline-block; padding: 3px 12px; font-size: 12px; border-radius: 999px; white-space: nowrap; }
+  .estado.si { background: rgba(152,162,101,.22); color: var(--oliva); }
+  .estado.no { background: rgba(173,113,158,.16); color: #8a5580; }
+  .fecha-celda { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
+  .vacio { font: italic 18px var(--f-serif); color: var(--texto-suave); padding: 20px 12px; }
+  .nota { font-size: 13px; line-height: 1.6; color: var(--texto-suave); margin-top: 10px; }
+
+  .mensajes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .msg { background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.35); border-left: 3px solid var(--malva); border-radius: 12px; padding: 14px 16px; }
+  .msg p { font: italic 18px/1.5 var(--f-serif); color: var(--texto); white-space: pre-line; }
+  .msg span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-suave); }
+
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .cifras { grid-template-columns: repeat(2, 1fr); }
+    .tabla { font-size: 14px; }
+    .tabla th, .tabla td { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="panel-cabecera">
+  <img class="faroles" src="img/faroles.webp" alt="">
+  <p class="nombre">Sophie</p>
+  <h1>Confirmaciones</h1>
+</header>
+
+<main class="panel">
+
+  <!-- Paso 1: clave -->
+  <form class="entrar" id="entrar">
+    <div>
+      <label for="clave">Clave del panel</label>
+      <input id="clave" type="password" required autocomplete="current-password">
+    </div>
+    <button class="boton" type="submit">Ver confirmaciones</button>
+    <p class="aviso" id="aviso" hidden></p>
+  </form>
+
+  <!-- Paso 2: datos -->
+  <div id="datos" hidden>
+    <div class="barra">
+      <p id="actualizado"></p>
+      <div class="chips">
+        <button type="button" id="recargar">Actualizar</button>
+        <button type="button" id="descargar">Descargar lista</button>
+        <button type="button" id="salir">Salir</button>
+      </div>
+    </div>
+
+    <div class="cifras">
+      <div class="cifra"><strong id="c-personas">0</strong><span>Personas asisten</span></div>
+      <div class="cifra si"><strong id="c-si">0</strong><span>Confirmaron que sí</span></div>
+      <div class="cifra no"><strong id="c-no">0</strong><span>No podrán ir</span></div>
+      <div class="cifra"><strong id="c-mensajes">0</strong><span>Mensajes</span></div>
+    </div>
+
+    <h2>Respuestas</h2>
+    <div class="chips" role="group" aria-label="Filtrar respuestas">
+      <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-filtro="Sí" aria-pressed="false">Asisten</button>
+      <button type="button" data-filtro="No" aria-pressed="false">No asisten</button>
+    </div>
+    <div class="tabla-caja">
+      <table class="tabla">
+        <thead><tr><th>Nombre</th><th>Respuesta</th><th class="num">Personas</th><th>Fecha</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <p class="nota">Si alguien respondió más de una vez, cuenta solo su última respuesta.</p>
+
+    <h2>Mensajes para Sophie</h2>
+    <div class="mensajes" id="mensajes"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+  const CLAVE_GUARDADA = 'panel-xv-clave';
+  let respuestas = [];
+  let filtro = 'todas';
+
+  const $ = id => document.getElementById(id);
+  function guardar(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function fechaCorta(iso) {
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('es-PA', { day: 'numeric', month: 'short' }) + ' ' +
+      d.toLocaleTimeString('es-PA', { hour: 'numeric', minute: '2-digit' });
+  }
+  function avisar(texto) { $('aviso').textContent = texto; $('aviso').hidden = false; }
+
+  // Deja solo la última respuesta de cada nombre
+  function ultimas(filas) {
+    const porNombre = new Map();
+    filas.slice().sort((a, b) => new Date(a.fecha) - new Date(b.fecha))
+      .forEach(f => porNombre.set(f.nombre.trim().toLowerCase(), f));
+    return [...porNombre.values()].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+  }
+
+  function pintar() {
+    const si = respuestas.filter(r => r.asistira === 'Sí');
+    const no = respuestas.filter(r => r.asistira === 'No');
+    const conMensaje = respuestas.filter(r => r.mensaje && r.mensaje.trim());
+    $('c-personas').textContent = si.reduce((s, r) => s + (r.personas || 0), 0);
+    $('c-si').textContent = si.length;
+    $('c-no').textContent = no.length;
+    $('c-mensajes').textContent = conMensaje.length;
+
+    const tbody = $('filas');
+    tbody.innerHTML = '';
+    const lista = filtro === 'todas' ? respuestas : respuestas.filter(r => r.asistira === filtro);
+    if (!lista.length) tbody.innerHTML = '<tr><td colspan="4" class="vacio">Todavía no hay respuestas aquí.</td></tr>';
+    lista.forEach(r => {
+      const tr = document.createElement('tr');
+      const tdN = document.createElement('td'); tdN.textContent = r.nombre;
+      const tdE = document.createElement('td');
+      const e = document.createElement('span');
+      e.className = 'estado ' + (r.asistira === 'Sí' ? 'si' : 'no');
+      e.textContent = r.asistira === 'Sí' ? 'Asiste' : 'No asiste';
+      tdE.append(e);
+      const tdP = document.createElement('td'); tdP.className = 'num'; tdP.textContent = r.asistira === 'Sí' ? r.personas : '—';
+      const tdF = document.createElement('td'); tdF.className = 'fecha-celda'; tdF.textContent = fechaCorta(r.fecha);
+      tr.append(tdN, tdE, tdP, tdF);
+      tbody.append(tr);
+    });
+
+    const caja = $('mensajes');
+    caja.innerHTML = '';
+    if (!conMensaje.length) caja.innerHTML = '<p class="vacio">Todavía no hay mensajes.</p>';
+    conMensaje.forEach(r => {
+      const div = document.createElement('div'); div.className = 'msg';
+      const p = document.createElement('p'); p.textContent = r.mensaje;
+      const firma = document.createElement('span'); firma.textContent = r.nombre;
+      div.append(p, firma); caja.append(div);
+    });
+  }
+
+  async function cargar(clave) {
+    if (!window.CONFIG || !CONFIG.rsvpUrl) {
+      avisar('Falta conectar Google Sheets: pega la dirección del Apps Script en config.js (instrucciones en apps-script.gs).');
+      return false;
+    }
+    try {
+      const r = await fetch(CONFIG.rsvpUrl + '?clave=' + encodeURIComponent(clave));
+      const json = await r.json();
+      if (!json.ok) { avisar('Clave incorrecta.'); return false; }
+      respuestas = ultimas(json.filas || []);
+      $('entrar').hidden = true;
+      $('datos').hidden = false;
+      $('actualizado').textContent = 'Actualizado ' + fechaCorta(new Date().toISOString());
+      pintar();
+      return true;
+    } catch (e) {
+      avisar('No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.');
+      return false;
+    }
+  }
+
+  // Descarga la lista como archivo para Excel / Google Sheets
+  function descargar() {
+    const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const filas = [['Nombre', 'Asistirá', 'Personas', 'Mensaje', 'Fecha']]
+      .concat(respuestas.map(r => [r.nombre, r.asistira, r.asistira === 'Sí' ? r.personas : 0, r.mensaje, fechaCorta(r.fecha)]));
+    const csv = '﻿' + filas.map(f => f.map(esc).join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'confirmaciones-xv-sophie.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  $('entrar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('aviso').hidden = true;
+    const clave = $('clave').value.trim();
+    if (await cargar(clave)) guardar(CLAVE_GUARDADA, clave);
+  });
+  $('recargar').addEventListener('click', () => cargar(leer(CLAVE_GUARDADA) || $('clave').value.trim()));
+  $('descargar').addEventListener('click', descargar);
+  $('salir').addEventListener('click', () => {
+    guardar(CLAVE_GUARDADA, null);
+    $('datos').hidden = true; $('entrar').hidden = false; $('clave').value = '';
+  });
+  document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => {
+    filtro = b.dataset.filtro;
+    document.querySelectorAll('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    pintar();
+  }));
+
+  // Si ya entró antes en este navegador, carga directo
+  const guardada = leer(CLAVE_GUARDADA);
+  if (guardada) cargar(guardada);
+</script>
+</body>
+</html>

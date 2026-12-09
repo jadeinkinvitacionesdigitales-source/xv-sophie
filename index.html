@@ -78,6 +78,21 @@
     <p class="frase aparece">“Entre flores, sueños y magia… comienza la aventura de mis 15.”</p>
   </section>
 
+  <!-- ===== Pase personal (solo aparece con el enlace del panel: ?n=Nombre&p=2) ===== -->
+  <section class="pase-sec" id="pase" hidden>
+    <div class="pase">
+      <div class="izq">
+        <p class="small-caps">Pase de invitación</p>
+        <p class="pase-nombre" id="paseNombre">Nuestro invitado</p>
+        <p class="pase-texto" id="paseTexto"></p>
+      </div>
+      <div class="der" id="paseDer">
+        <b id="paseNum">1</b>
+        <span id="paseLbl">Puesto</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Mensaje principal y anfitriones ===== -->
   <section class="mensaje aparece">
     <div class="deco-fila">
@@ -173,7 +188,25 @@
     </div>
   </section>
 
-  <!-- ===== Confirmar asistencia (abre el correo con los datos ya escritos) ===== -->
+  <!-- ===== Mi playlist (las canciones se ven en panel.html) ===== -->
+  <section class="rsvp playlist aparece">
+    <img class="deco-lado" src="img/mariposa-2.webp" alt="" style="width:56px; left:6px; top:-14px; transform:rotate(-10deg);">
+    <div class="tarjeta">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <h2>Mi playlist</h2>
+      <p>¿Qué canción no puede faltar en mi fiesta? Ayúdame a armar la playlist.</p>
+      <form id="formCancion" novalidate>
+        <div>
+          <label for="cCancion">Canción y artista</label>
+          <input id="cCancion" placeholder="Ej.: canción – artista" autocomplete="off">
+        </div>
+        <button class="boton malva" type="submit">Sugerir canción</button>
+        <p class="r-aviso" id="cAviso" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Confirmar asistencia (se guarda en Google Sheets y se ve en panel.html) ===== -->
   <section class="rsvp aparece">
     <div class="tarjeta">
       <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
@@ -193,9 +226,7 @@
         </div>
         <div>
           <label for="r-personas">Número de personas</label>
-          <select id="r-personas" name="personas">
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-          </select>
+          <select id="r-personas" name="personas"></select>
         </div>
         <div>
           <label for="r-mensaje">Mensaje para Sophie (opcional)</label>
@@ -239,7 +270,7 @@
 </button>
 <div id="yt"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
   // ---------- Música de YouTube ----------
   const VIDEO_ID = 'gQB6lOEMDV8';
@@ -305,22 +336,61 @@
   }));
   visor.addEventListener('click', () => visor.hidden = true);
 
+  // ---------- Pase personal: ?n=Nombre&p=2 (enlaces creados en panel.html) ----------
+  const C = window.INVITACION || {};
+  const SCRIPT = String(C.scriptUrl || '').trim();
+  const ps = new URLSearchParams(location.search);
+  const invitado = (ps.get('n') || '').trim().slice(0, 120);
+  const puestos = Math.min(20, parseInt(ps.get('p'), 10) > 0 ? parseInt(ps.get('p'), 10) : 0);
+  if (invitado || puestos) {
+    document.getElementById('pase').hidden = false;
+    document.getElementById('paseNombre').textContent = invitado || 'Nuestro invitado';
+    if (puestos) {
+      document.getElementById('paseNum').textContent = puestos;
+      document.getElementById('paseLbl').textContent = puestos === 1 ? 'Puesto' : 'Puestos';
+      document.getElementById('paseTexto').textContent = puestos === 1
+        ? 'Hemos reservado un lugar para ti' : 'Hemos reservado ' + puestos + ' lugares en tu honor';
+    } else {
+      document.getElementById('paseDer').hidden = true;
+    }
+    if (invitado) document.getElementById('r-nombre').value = invitado;
+  }
+  const selPersonas = document.getElementById('r-personas');
+  for (let i = 1; i <= (puestos || 5); i++) {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = i + (i === 1 ? ' persona' : ' personas');
+    selPersonas.append(o);
+  }
+  selPersonas.value = puestos || 1;
+
+  // Envía a Google Sheets (config.js → scriptUrl); se ve en panel.html
+  async function enviar(datos) {
+    if (!SCRIPT) throw new Error('Falta scriptUrl');
+    const r = await fetch(SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'error');
+    return j;
+  }
+
   // ---------- Confirmación ----------
-  // Se guarda en Google Sheets (dirección en config.js) y se ve en panel.html.
   const formR = document.getElementById('form-rsvp');
   const botonR = document.getElementById('r-enviar');
   formR.addEventListener('submit', async e => {
     e.preventDefault();
-    const datos = new URLSearchParams(new FormData(formR));
-    if (datos.get('asistira') === 'No') datos.set('personas', '0');
-
+    const va = formR.asistira.value === 'Sí';
     document.getElementById('r-error').hidden = true;
     botonR.disabled = true;
     botonR.textContent = 'Enviando…';
     try {
-      // Google Apps Script no devuelve permisos CORS al enviar, por eso "no-cors"
-      if (!(window.CONFIG && CONFIG.rsvpUrl)) throw new Error('Falta config.js');
-      await fetch(CONFIG.rsvpUrl, { method: 'POST', mode: 'no-cors', body: datos });
+      await enviar({
+        action: 'rsvp',
+        nombre: document.getElementById('r-nombre').value.trim(),
+        asiste: va ? 'si' : 'no',
+        personas: va ? Number(selPersonas.value) : 0,
+        puestos: puestos || '',
+        invitado: invitado,
+        mensaje: document.getElementById('r-mensaje').value.trim()
+      });
       formR.hidden = true;
       document.getElementById('r-gracias').hidden = false;
     } catch (err) {
@@ -328,6 +398,26 @@
       botonR.disabled = false;
       botonR.textContent = 'Enviar confirmación';
     }
+  });
+
+  // ---------- Playlist ----------
+  const formC = document.getElementById('formCancion');
+  formC.addEventListener('submit', async e => {
+    e.preventDefault();
+    const campo = document.getElementById('cCancion'), aviso = document.getElementById('cAviso');
+    const cancion = campo.value.trim();
+    aviso.hidden = false;
+    if (!cancion) { aviso.textContent = 'Escribe la canción que quieres escuchar.'; campo.focus(); return; }
+    const b = formC.querySelector('button');
+    b.disabled = true; aviso.textContent = 'Enviando…';
+    try {
+      await enviar({ action: 'cancion', cancion, nombre: invitado || document.getElementById('r-nombre').value.trim() });
+      aviso.textContent = '¡Gracias! «' + cancion + '» ya está en la playlist.';
+      campo.value = '';
+    } catch (err) {
+      aviso.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+    }
+    b.disabled = false;
   });
   // Si no asistirá, no hace falta el número de personas
   formR.querySelectorAll('input[name="asistira"]').forEach(r => r.addEventListener('change', () => {

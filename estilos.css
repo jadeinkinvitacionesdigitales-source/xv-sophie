@@ -350,6 +350,24 @@ section.fecha { padding-top: 26px; }
 .rsvp .boton:disabled { opacity: .6; cursor: wait; }
 .r-error { font-family: var(--f-sans); font-size: 14px; color: #a2456f; text-align: center; }
 .r-gracias { margin-top: 18px; }
+.r-aviso { font-family: var(--f-sans); font-size: 14px; line-height: 1.5; color: var(--oliva); text-align: center; }
+[hidden] { display: none !important; }
+
+/* ---------- Pase personal (?n=Nombre&p=2) ---------- */
+.pase-sec { padding-top: 10px; padding-bottom: 10px; }
+.pase {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  max-width: 420px; margin: 0 auto;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(184,154,94,.45); border-radius: 22px;
+  box-shadow: 0 0 0 5px rgba(255,250,244,.6), 0 0 0 6px rgba(184,154,94,.28), 0 14px 34px rgba(77,81,25,.08);
+}
+.pase .izq { padding: 22px 18px; text-align: center; }
+.pase-nombre { font-family: var(--f-script); font-size: 42px; line-height: 1.15; color: var(--malva); margin-top: 6px; overflow-wrap: anywhere; }
+.pase-texto { font-size: 17px; font-style: italic; color: var(--texto-suave); margin-top: 4px; }
+.pase .der { padding: 18px 22px; border-left: 1px dashed rgba(184,154,94,.7); text-align: center; }
+.pase .der b { display: block; font: 500 52px/1 var(--f-serif); color: var(--oliva); }
+.pase .der span { display: block; margin-top: 4px; font-family: var(--f-sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); }
 
 /* ---------- Agradecimiento ---------- */
 .gracias .carta {

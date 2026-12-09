@@ -5,349 +5,290 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Confirmaciones y puestos | XV Sophie</title>
+<title>Panel · XV Sophie</title>
+<meta name="description" content="Panel privado de los XV años de Sophie: invitaciones, confirmaciones y canciones.">
 <meta name="theme-color" content="#fbf5ee">
-<!-- Vista previa al compartir -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-sophie/panel.html">
-<meta property="og:title" content="Confirmaciones | XV Sophie">
-<meta property="og:description" content="Panel privado de confirmaciones de los XV años de Sophie.">
+<meta property="og:title" content="Panel · XV Sophie">
+<meta property="og:description" content="Panel privado de los XV años de Sophie.">
 <meta property="og:image" content="https://jadeinkinvitacionesdigitales-source.github.io/xv-sophie/img/compartir.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Invitación a los quince años de Sophie">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script src="config.js?v=2"></script>
 <style>
-  /* Página privada para la familia: no aparece en la invitación */
-  body { background: var(--crema); }
-  .panel {
-    max-width: 920px; margin: 0 auto; padding: 0 16px 60px;
-    font-family: var(--f-sans); color: var(--texto);
-  }
-  .panel-cabecera { position: relative; text-align: center; padding-top: 0; }
-  .panel-cabecera .faroles { width: min(100%, 420px); margin: -6% auto -40px; }
-  .panel-cabecera .nombre { font-size: clamp(64px, 16vw, 96px); }
-  .panel-cabecera h1 {
-    font: 600 15px var(--f-sans); letter-spacing: .3em; text-transform: uppercase;
-    color: var(--oliva); margin-top: 4px; padding-left: .3em;
-  }
-  .panel h2 {
-    font-size: 15px; font-family: var(--f-sans); font-weight: 500; letter-spacing: .18em;
-    text-align: left; padding: 0; margin: 44px 0 14px; color: var(--oliva);
-  }
-
-  .entrar {
-    max-width: 360px; margin: 34px auto 0; padding: 30px 24px;
-    background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.4); border-radius: 22px;
-    display: grid; gap: 14px; text-align: left;
-  }
-  .entrar label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--texto-suave); }
-  .entrar input {
-    width: 100%; margin-top: 6px; padding: 12px 14px; font: 16px var(--f-sans);
-    border: 1px solid rgba(184,154,94,.6); border-radius: 12px; background: var(--papel); color: var(--texto);
-  }
-  .entrar .boton { margin-top: 4px; justify-self: center; }
-  .aviso { font-size: 14px; line-height: 1.5; color: #a2456f; text-align: center; }
-
-  .barra { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 28px; }
-  .barra p { font-size: 13px; color: var(--texto-suave); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chips button {
-    background: rgba(255,255,255,.7); border: 1px solid rgba(77,81,25,.3); color: var(--oliva);
-    font: 12px var(--f-sans); letter-spacing: .1em; text-transform: uppercase;
-    padding: 8px 14px; border-radius: 999px; cursor: pointer;
-  }
-  .chips button[aria-pressed="true"] { background: var(--oliva); border-color: var(--oliva); color: var(--crema); }
-
-  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
-  .cifra {
-    background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.4);
-    border-radius: 120px 120px 16px 16px; padding: 22px 10px 16px; text-align: center;
-  }
-  .cifra strong { display: block; font: 500 46px/1 var(--f-serif); color: var(--marino); }
-  .cifra.si strong { color: var(--oliva); }
-  .cifra.no strong { color: var(--malva); }
-  .cifra span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); }
-
-  .tabla-caja { overflow-x: auto; margin-top: 14px; background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.35); border-radius: 16px; }
-  .tabla { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--texto); }
-  .tabla th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); padding: 12px; border-bottom: 1px solid rgba(184,154,94,.45); white-space: nowrap; }
-  .tabla td { padding: 12px; border-bottom: 1px solid rgba(184,154,94,.2); vertical-align: top; }
-  .tabla tr:last-child td { border-bottom: 0; }
-  .tabla .num { text-align: center; font-variant-numeric: tabular-nums; }
-  .estado { display: inline-block; padding: 3px 12px; font-size: 12px; border-radius: 999px; white-space: nowrap; }
-  .estado.si { background: rgba(152,162,101,.22); color: var(--oliva); }
-  .estado.no { background: rgba(173,113,158,.16); color: #8a5580; }
-  .fecha-celda { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
-  .vacio { font: italic 18px var(--f-serif); color: var(--texto-suave); padding: 20px 12px; }
-  .nota { font-size: 13px; line-height: 1.6; color: var(--texto-suave); margin-top: 10px; }
-
-  .mensajes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .msg { background: rgba(255,255,255,.75); border: 1px solid rgba(184,154,94,.35); border-left: 3px solid var(--malva); border-radius: 12px; padding: 14px 16px; }
-  .msg p { font: italic 18px/1.5 var(--f-serif); color: var(--texto); white-space: pre-line; }
-  .msg span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-suave); }
-
-  .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
-  @media (max-width: 640px) {
-    .cifras { grid-template-columns: repeat(2, 1fr); }
-    .tabla { font-size: 14px; }
-    .tabla th, .tabla td { padding: 10px 8px; }
-  }
-  .asignacion { display: grid; gap: 6px; min-width: 155px; }
-  .asignacion label { display: grid; gap: 2px; font-size: 12px; }
-  .asignacion input { width: 100%; padding: 7px; font: 16px var(--f-sans); border: 1px solid var(--oliva); border-radius: 6px; }
-  .asignacion button { justify-self: start; }
+:root{--crema:#fbf5ee;--papel:#fffaf4;--malva:#ad719e;--lavanda:#786bb0;--marino:#3d5288;--oliva:#4d5119;--salvia:#98a265;--oro:#b89a5e;--tinta:#4a4236;--suave:#6f6556;--rojo:#a2456f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;color:var(--tinta);min-height:100vh;background:var(--crema) url(img/fondo-jardin.jpg) center/cover fixed}
+.app{max-width:560px;margin:0 auto;padding:0 16px 60px}
+header{text-align:center;margin-bottom:18px}
+header img{width:min(100%,340px);display:block;margin:0 auto -34px}
+header small{font-family:"Jost";font-weight:400;letter-spacing:.3em;font-size:12px;color:var(--oliva)}
+header h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:64px;color:var(--malva);line-height:1.1}
+.card{background:rgba(255,250,244,.92);border-radius:18px;padding:20px 18px;margin-bottom:16px;border:1px solid rgba(184,154,94,.5);box-shadow:0 0 0 5px rgba(255,250,244,.55),0 0 0 6px rgba(184,154,94,.28),0 14px 30px rgba(77,81,25,.1)}
+.card h2{font-family:"Italiana",serif;font-weight:400;color:var(--oliva);font-size:20px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lbl{display:block;font-family:"Jost";font-size:11px;letter-spacing:.2em;color:var(--suave);margin:2px 0 6px;text-align:center;text-transform:uppercase}
+.puestos{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 14px}
+.puestos button{width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:#fff;font-size:26px;color:var(--oliva);cursor:pointer}
+.puestos b{font:600 48px/1 "Cormorant Garamond";color:var(--malva);min-width:70px;text-align:center;display:block}
+.puestos span{display:block;text-align:center;font-size:15px;color:var(--suave)}
+.rapidos{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.rapidos button{border:1px solid rgba(184,154,94,.6);background:#fff;border-radius:20px;padding:5px 14px;font:inherit;font-size:16px;cursor:pointer;color:var(--tinta)}
+.rapidos button.on{background:var(--oliva);color:var(--crema);border-color:var(--oliva);font-weight:700}
+.enlace{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#fff;border:1px dashed var(--oro);border-radius:10px;padding:10px;word-break:break-all;margin-bottom:12px;color:var(--marino)}
+.acciones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:"Jost";font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 8px;border-radius:999px;border:1px solid var(--oliva);cursor:pointer;text-decoration:none;color:var(--crema);background:var(--oliva)}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff}
+.btn.sec{background:#fff;color:var(--oliva)}
+.btn.mini{padding:7px 12px;font-size:11px;letter-spacing:.08em}
+.buscar{width:100%;font:inherit;font-size:17px;padding:9px 12px;border:1px solid rgba(184,154,94,.6);border-radius:12px;margin-bottom:10px;background:#fff;color:var(--tinta)}
+.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.resumen div{background:#fff;border-radius:60px 60px 12px 12px;padding:14px 4px 10px;border:1px solid rgba(184,154,94,.35)}
+.resumen b{display:block;font:600 30px/1.1 "Cormorant Garamond";color:var(--marino)}
+.resumen .si b{color:var(--oliva)}.resumen .no b{color:var(--malva)}
+.resumen small{font-size:13px;color:var(--suave);line-height:1.1;display:block}
+.pestanas{display:flex;gap:6px;margin-bottom:10px}
+.pestanas button{flex:1;border:1px solid rgba(184,154,94,.6);background:#fff;border-radius:999px;padding:8px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;color:var(--tinta)}
+.pestanas button.on{background:var(--oliva);color:var(--crema);border-color:var(--oliva)}
+.lista{display:flex;flex-direction:column;gap:8px}
+.item{background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid var(--salvia);display:flex;justify-content:space-between;gap:10px}
+.item.no{border-left-color:var(--malva)}
+.item.cancion{border-left-color:var(--oro)}
+.item .der{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:6px}
+.item .nom{font-weight:700;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.item .det{font-size:15px;color:var(--suave)}
+.item .msg{font-size:16px;font-style:italic;color:var(--marino);margin-top:3px}
+.item .num{font:700 22px "Cormorant Garamond";color:var(--oliva);white-space:nowrap;text-align:right}
+.item.no .num{color:var(--malva);font-size:15px}
+.borrar{border:1px solid rgba(173,113,158,.45);background:#fff;color:var(--malva);border-radius:8px;padding:3px 9px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.borrar:disabled{opacity:.5}
+.enviadas .item{border-left-color:var(--oro)}
+.enviadas .item.ok{border-left-color:var(--salvia)}
+.enviadas .item.no{border-left-color:var(--malva)}
+.estadoInv{font-size:14px;font-weight:700;white-space:nowrap}
+.vacio{text-align:center;color:var(--suave);font-style:italic;padding:10px}
+.aviso{background:#fff7ec;border:1px solid var(--oro);border-radius:12px;padding:14px;font-size:17px;line-height:1.45}
+.aviso ol{margin:8px 0 0 20px}
+.estado{font-size:14px;color:var(--suave);text-align:center;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--oliva);color:var(--crema);padding:10px 18px;border-radius:24px;font-family:"Jost";font-size:13px;letter-spacing:.08em;transition:.3s;opacity:0}
+.toast.ver{transform:translateX(-50%);opacity:1}
+@media (max-width:420px){.resumen small{font-size:12px}.btn{font-size:11px;letter-spacing:.08em}}
 </style>
 </head>
 <body>
+<div class="app">
+  <header>
+    <img src="img/faroles.webp" alt="">
+    <small>PANEL · MIS XV AÑOS</small>
+    <h1 id="titulo">Sophie</h1>
+  </header>
 
-<header class="panel-cabecera">
-  <img class="faroles" src="img/faroles.webp" alt="">
-  <p class="nombre">Sophie</p>
-  <h1>Confirmaciones y puestos</h1>
-</header>
-
-<main class="panel">
-
-  <!-- Paso 1: clave -->
-  <form class="entrar" id="entrar">
-    <div>
-      <label for="clave">Clave del panel</label>
-      <input id="clave" type="password" required autocomplete="current-password">
+  <!-- CREAR INVITACIÓN -->
+  <section class="card">
+    <h2>Crear invitación</h2>
+    <label class="lbl" for="invNombre">Nombre del invitado</label>
+    <input class="buscar" id="invNombre" placeholder="Ej.: Familia Pérez" autocomplete="off">
+    <span class="lbl">Puestos</span>
+    <div class="puestos">
+      <button type="button" id="menos" aria-label="Menos puestos">−</button>
+      <div><b id="num">2</b><span id="lblNum">puestos</span></div>
+      <button type="button" id="mas" aria-label="Más puestos">+</button>
     </div>
-    <button class="boton" type="submit">Ver confirmaciones</button>
-    <p class="aviso" id="aviso" hidden></p>
-  </form>
+    <div class="rapidos" id="rapidos"></div>
+    <div class="enlace" id="enlace"></div>
+    <div class="acciones">
+      <button type="button" class="btn" id="copiar">Copiar</button>
+      <a class="btn wa" id="compartir" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn sec" id="ver" target="_blank" rel="noopener">Ver</a>
+    </div>
+  </section>
 
-  <!-- Paso 2: datos -->
-  <div id="datos" hidden>
-    <div class="barra">
-      <p id="actualizado"></p>
-      <div class="chips">
-        <button type="button" id="recargar">Actualizar</button>
-        <button type="button" id="descargar">Descargar lista</button>
-        <button type="button" id="salir">Salir</button>
+  <!-- INVITACIONES CREADAS -->
+  <section class="card enviadas">
+    <h2>Invitaciones creadas <span class="det" id="cuentaEnv" style="font-family:'Cormorant Garamond';font-size:15px;letter-spacing:0;text-transform:none;color:var(--suave)"></span></h2>
+    <div class="lista" id="listaEnv"></div>
+    <p class="estado">Se guardan en este teléfono o computadora.</p>
+  </section>
+
+  <!-- RESUMEN -->
+  <section class="card">
+    <h2>Respuestas <button type="button" class="btn mini sec" id="actualizar">↻ Actualizar</button></h2>
+    <form id="formClave" hidden>
+      <label class="lbl" for="clave">Clave del panel</label>
+      <input class="buscar" id="clave" type="password" autocomplete="current-password" required>
+      <div style="text-align:center"><button class="btn" type="submit" style="padding:11px 26px">Ver respuestas</button></div>
+      <p class="estado" id="avisoClave"></p>
+    </form>
+    <div id="sinConexion" class="aviso" hidden></div>
+    <div id="conDatos" hidden>
+      <div class="resumen">
+        <div class="si"><b id="rPersonas">0</b><small>personas confirmadas</small></div>
+        <div class="si"><b id="rSi">0</b><small>respuestas<br>sí</small></div>
+        <div class="no"><b id="rNo">0</b><small>no asistirán</small></div>
+        <div><b id="rCanc">0</b><small>canciones</small></div>
       </div>
+      <p class="estado" id="estado"></p>
     </div>
+  </section>
 
-    <div class="cifras">
-      <div class="cifra"><strong id="c-personas">0</strong><span>Personas asisten</span></div>
-      <div class="cifra si"><strong id="c-si">0</strong><span>Confirmaron que sí</span></div>
-      <div class="cifra no"><strong id="c-no">0</strong><span>No podrán ir</span></div>
-      <div class="cifra"><strong id="c-mensajes">0</strong><span>Mensajes</span></div>
+  <!-- CONFIRMACIONES -->
+  <section class="card" id="cardRsvp" hidden>
+    <h2>Confirmaciones</h2>
+    <div class="pestanas">
+      <button type="button" class="on" data-f="si">Asistirán</button>
+      <button type="button" data-f="no">No asistirán</button>
+      <button type="button" data-f="todos">Todas</button>
     </div>
+    <input class="buscar" id="buscar" placeholder="Buscar por nombre…">
+    <div class="lista" id="listaRsvp"></div>
+  </section>
 
-    <h2>Respuestas y asignación de puestos</h2>
-    <p class="nota">Asigna la mesa y los puestos a cada grupo confirmado. Los cambios guardados se incluyen al descargar la lista.</p>
-    <p id="aviso-puestos" class="nota" role="status"></p>
-    <div class="chips" role="group" aria-label="Filtrar respuestas">
-      <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-      <button type="button" data-filtro="Sí" aria-pressed="false">Asisten</button>
-      <button type="button" data-filtro="No" aria-pressed="false">No asisten</button>
-    </div>
-    <div class="tabla-caja">
-      <table class="tabla">
-        <thead><tr><th>Nombre</th><th>Respuesta</th><th class="num">Personas</th><th>Fecha</th><th>Mesa y puestos</th></tr></thead>
-        <tbody id="filas"></tbody>
-      </table>
-    </div>
-    <p class="nota">Si alguien respondió más de una vez, cuenta solo su última respuesta.</p>
+  <!-- CANCIONES -->
+  <section class="card" id="cardCanc" hidden>
+    <h2>Canciones sugeridas <button type="button" class="btn mini sec" id="copiarCanc">Copiar lista</button></h2>
+    <div class="lista" id="listaCanc"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
-    <h2>Mensajes para Sophie</h2>
-    <div class="mensajes" id="mensajes"></div>
-  </div>
-</main>
-
-<script src="config.js"></script>
 <script>
-  const CLAVE_GUARDADA = 'panel-xv-clave';
-  const PUESTOS_GUARDADOS = 'xv-sophie-asignaciones-v1';
-  let respuestas = [];
-  let claveActiva = '';
-  const guardaEnHoja = () => Boolean(window.CONFIG?.puestosEnHoja);
-  let filtro = 'todas';
+(function(){
+  const C = window.INVITACION || {};
+  const q = s => document.querySelector(s);
+  const BASE = location.href.replace(/[?#].*$/,"").replace(/panel\.html$/,"");
+  const SCRIPT = String(C.scriptUrl||"").trim();
+  const KCLAVE = "panelClaveSophie", KENV = "panelEnviadasSophie";
+  q("#titulo").textContent = C.nombre || "Sophie";
+  const esc = t => String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function toast(t){ const el=q("#toast"); el.textContent=t; el.classList.add("ver"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("ver"),1800); }
+  async function copiar(t){ try{ await navigator.clipboard.writeText(t); }catch(e){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } toast("¡Copiado!"); }
+  const leer = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const guardar = (k,v) => { try{ v===null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} };
 
-  const $ = id => document.getElementById(id);
-  function guardar(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
-  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function fechaCorta(iso) {
-    const d = new Date(iso);
-    return isNaN(d) ? '' : d.toLocaleDateString('es-PA', { day: 'numeric', month: 'short' }) + ' ' +
-      d.toLocaleTimeString('es-PA', { hour: 'numeric', minute: '2-digit' });
+  // ---------- enlaces por puestos ----------
+  let n = 2;
+  const rap = q("#rapidos");
+  for(let i=1;i<=6;i++){ const b=document.createElement("button"); b.type="button"; b.textContent=i; b.onclick=()=>poner(i); rap.appendChild(b); }
+  const nomInv = () => q("#invNombre").value.trim().replace(/\s+/g," ");
+  function enlace(){ const nm=nomInv(); return BASE+"?"+(nm?"n="+encodeURIComponent(nm)+"&":"")+"p="+n; }
+  function poner(v){
+    n=Math.max(1,Math.min(20,v));
+    q("#num").textContent=n; q("#lblNum").textContent=n===1?"puesto":"puestos";
+    [...rap.children].forEach((b,i)=>b.classList.toggle("on",i+1===n));
+    const url=enlace();
+    q("#enlace").textContent=url; q("#ver").href=url;
+    const nm=nomInv();
+    const msg="🦋🌸 "+(nm?"¡Hola, "+nm+"! ":"")+"Estás invitado a mis XV años 🌸🦋\n"+(C.nombre||"Sophie")+"\n"+(C.fechaTexto||"")+" · "+(C.hora||"")+"\nTienes "+n+(n===1?" puesto reservado":" puestos reservados")+".\nAbre tu invitación aquí 👇\n"+url;
+    q("#compartir").href="https://wa.me/?text="+encodeURIComponent(msg);
   }
-  function avisar(texto) { $('aviso').textContent = texto; $('aviso').hidden = false; }
+  q("#menos").onclick=()=>poner(n-1); q("#mas").onclick=()=>poner(n+1);
+  q("#invNombre").oninput=()=>poner(n);
+  q("#copiar").onclick=()=>{ guardarEnv(); copiar(enlace()); };
+  q("#compartir").addEventListener("click",guardarEnv);
+  poner(2);
 
-  function asignaciones() {
-    return new Map(JSON.parse(localStorage.getItem(PUESTOS_GUARDADOS) || '[]'));
+  // ---------- invitaciones creadas (en este dispositivo) ----------
+  const norm = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+  function leerEnv(){ try{ return JSON.parse(leer(KENV))||[]; }catch(e){ return []; } }
+  function guardarEnv(){
+    const nm=nomInv(); if(!nm) return;
+    const L=leerEnv().filter(x=>norm(x.nombre)!==norm(nm));
+    L.unshift({nombre:nm,p:n,fecha:new Date().toISOString()});
+    guardar(KENV,JSON.stringify(L)); pintarEnv();
   }
-
-  function claveInvitado(respuesta) {
-    return respuesta.nombre.trim().toLowerCase();
+  function respuestaDe(nm){
+    const k=norm(nm);
+    return (datos.rsvps||[]).find(r=>norm(r.invitacion)===k) || (datos.rsvps||[]).find(r=>norm(r.nombre)===k);
   }
-
-  function editorPuestos(respuesta) {
-    const clave = claveInvitado(respuesta);
-    const form = document.createElement('form');
-    form.className = 'asignacion chips';
-    const campos = [['mesa', 'Mesa'], ['puestos', 'Puestos']].map(([nombre, titulo]) => {
-      const label = document.createElement('label');
-      label.textContent = titulo;
-      const input = document.createElement('input');
-      input.name = nombre;
-      input.maxLength = 40;
-      if (guardaEnHoja()) input.value = respuesta[nombre] ?? '';
-      else { try { input.value = asignaciones().get(clave)?.[nombre] || ''; } catch {} }
-      label.append(input);
-      form.append(label);
-      return input;
-    });
-    const boton = document.createElement('button');
-    boton.type = 'submit';
-    boton.textContent = 'Guardar';
-    form.append(boton);
-    form.addEventListener('submit', async evento => {
-      evento.preventDefault();
-      const [mesa, puestos] = campos.map(campo => campo.value.trim());
-      boton.disabled = true;
-      try {
-        if (guardaEnHoja()) {
-          const body = new URLSearchParams({ accion: 'puestos', clave: claveActiva, nombre: respuesta.nombre, mesa, puestos });
-          const resultado = await fetch(CONFIG.rsvpUrl, { method: 'POST', body });
-          if (!resultado.ok || !(await resultado.json()).ok) throw new Error('Guardado rechazado');
-          Object.assign(respuesta, { mesa, puestos });
-        } else {
-          const datos = asignaciones();
-          if (mesa || puestos) datos.set(clave, { mesa, puestos });
-          else datos.delete(clave);
-          localStorage.setItem(PUESTOS_GUARDADOS, JSON.stringify([...datos]));
-        }
-        $('aviso-puestos').textContent = 'Asignación guardada para ' + respuesta.nombre + '.';
-        boton.textContent = 'Guardado';
-      } catch {
-        $('aviso-puestos').textContent = 'No se pudo guardar la asignación. Inténtalo de nuevo.';
-      } finally {
-        boton.disabled = false;
-      }
-    });
-    form.addEventListener('input', () => { boton.textContent = 'Guardar'; });
-    return form;
+  function pintarEnv(){
+    const L=leerEnv();
+    q("#cuentaEnv").textContent=L.length?L.length+" · "+L.reduce((a,x)=>a+(Number(x.p)||0),0)+" puestos":"";
+    q("#listaEnv").innerHTML = L.length ? L.map((x,i)=>{
+      const r=respuestaDe(x.nombre), ok=r&&r.asiste==="si", no=r&&r.asiste!=="si";
+      const est= ok?'<span class="estadoInv" style="color:var(--oliva)">✔ Confirmó '+esc(r.personas)+'</span>' : no?'<span class="estadoInv" style="color:var(--malva)">✖ No asistirá</span>' : '<span class="estadoInv" style="color:var(--suave)">⏳ Pendiente</span>';
+      return '<div class="item'+(ok?" ok":no?" no":"")+'"><div><div class="nom">'+esc(x.nombre)+'</div><div class="det">'+esc(x.p)+(Number(x.p)===1?" puesto":" puestos")+' · '+fecha(x.fecha)+'</div></div><div class="der">'+est+
+        '<span><button type="button" class="borrar reenviar" data-i="'+i+'">↗ Reenviar</button> <button type="button" class="borrar quitarEnv" data-i="'+i+'" aria-label="Quitar de la lista">✕</button></span></div></div>';
+    }).join("") : '<p class="vacio">Escribe un nombre y toca Copiar o WhatsApp para que aparezca aquí.</p>';
   }
-
-  // Deja solo la última respuesta de cada nombre
-  function ultimas(filas) {
-    const porNombre = new Map();
-    filas.slice().sort((a, b) => new Date(a.fecha) - new Date(b.fecha))
-      .forEach(f => porNombre.set(f.nombre.trim().toLowerCase(), f));
-    return [...porNombre.values()].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-  }
-
-  function pintar() {
-    const si = respuestas.filter(r => r.asistira === 'Sí');
-    const no = respuestas.filter(r => r.asistira === 'No');
-    const conMensaje = respuestas.filter(r => r.mensaje && r.mensaje.trim());
-    $('c-personas').textContent = si.reduce((s, r) => s + (r.personas || 0), 0);
-    $('c-si').textContent = si.length;
-    $('c-no').textContent = no.length;
-    $('c-mensajes').textContent = conMensaje.length;
-
-    const tbody = $('filas');
-    tbody.innerHTML = '';
-    const lista = filtro === 'todas' ? respuestas : respuestas.filter(r => r.asistira === filtro);
-    if (!lista.length) tbody.innerHTML = '<tr><td colspan="5" class="vacio">Todavía no hay respuestas aquí.</td></tr>';
-    lista.forEach(r => {
-      const tr = document.createElement('tr');
-      const tdN = document.createElement('td'); tdN.textContent = r.nombre;
-      const tdE = document.createElement('td');
-      const e = document.createElement('span');
-      e.className = 'estado ' + (r.asistira === 'Sí' ? 'si' : 'no');
-      e.textContent = r.asistira === 'Sí' ? 'Asiste' : 'No asiste';
-      tdE.append(e);
-      const tdP = document.createElement('td'); tdP.className = 'num'; tdP.textContent = r.asistira === 'Sí' ? r.personas : '—';
-      const tdF = document.createElement('td'); tdF.className = 'fecha-celda'; tdF.textContent = fechaCorta(r.fecha);
-      const tdA = document.createElement('td');
-      if (r.asistira === 'Sí') tdA.append(editorPuestos(r));
-      else tdA.textContent = '—';
-      tr.append(tdN, tdE, tdP, tdF, tdA);
-      tbody.append(tr);
-    });
-
-    const caja = $('mensajes');
-    caja.innerHTML = '';
-    if (!conMensaje.length) caja.innerHTML = '<p class="vacio">Todavía no hay mensajes.</p>';
-    conMensaje.forEach(r => {
-      const div = document.createElement('div'); div.className = 'msg';
-      const p = document.createElement('p'); p.textContent = r.mensaje;
-      const firma = document.createElement('span'); firma.textContent = r.nombre;
-      div.append(p, firma); caja.append(div);
-    });
-  }
-
-  async function cargar(clave) {
-    if (!window.CONFIG || !CONFIG.rsvpUrl) {
-      avisar('Falta conectar Google Sheets: pega la dirección del Apps Script en config.js (instrucciones en apps-script.gs).');
-      return false;
-    }
-    try {
-      const r = await fetch(CONFIG.rsvpUrl + '?clave=' + encodeURIComponent(clave));
-      const json = await r.json();
-      if (!json.ok) { avisar('Clave incorrecta.'); return false; }
-      claveActiva = clave;
-      respuestas = ultimas(json.filas || []);
-      $('entrar').hidden = true;
-      $('datos').hidden = false;
-      $('actualizado').textContent = 'Actualizado ' + fechaCorta(new Date().toISOString());
-      pintar();
-      return true;
-    } catch (e) {
-      avisar('No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.');
-      return false;
-    }
-  }
-
-  // Descarga la lista como archivo para Excel / Google Sheets
-  function descargar() {
-    const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    let datos;
-    try { datos = asignaciones(); } catch { datos = new Map(); }
-    const filas = [['Nombre', 'Asistirá', 'Personas', 'Mensaje', 'Fecha', 'Mesa', 'Puestos']]
-      .concat(respuestas.map(r => {
-        const asiste = r.asistira === 'Sí';
-        const asignacion = asiste ? (guardaEnHoja() ? r : datos.get(claveInvitado(r))) : undefined;
-        return [r.nombre, r.asistira, asiste ? r.personas : 0, r.mensaje, fechaCorta(r.fecha), asignacion?.mesa, asignacion?.puestos];
-      }));
-    const csv = '﻿' + filas.map(f => f.map(esc).join(';')).join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'confirmaciones-xv-sophie.csv';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
-  $('entrar').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    $('aviso').hidden = true;
-    const clave = $('clave').value.trim();
-    if (await cargar(clave)) guardar(CLAVE_GUARDADA, clave);
+  q("#listaEnv").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return; e.stopPropagation();
+    const L=leerEnv(), x=L[+b.dataset.i]; if(!x) return;
+    if(b.classList.contains("quitarEnv")){ if(confirm("¿Quitar «"+x.nombre+"» de esta lista? (No borra su respuesta)")){ L.splice(+b.dataset.i,1); guardar(KENV,JSON.stringify(L)); pintarEnv(); } return; }
+    q("#invNombre").value=x.nombre; poner(Number(x.p)||1); window.scrollTo({top:0,behavior:"smooth"}); toast("Listo para reenviar");
   });
-  $('recargar').addEventListener('click', () => cargar(leer(CLAVE_GUARDADA) || $('clave').value.trim()));
-  $('descargar').addEventListener('click', descargar);
-  $('salir').addEventListener('click', () => {
-    claveActiva = '';
-    guardar(CLAVE_GUARDADA, null);
-    $('datos').hidden = true; $('entrar').hidden = false; $('clave').value = '';
-  });
-  document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => {
-    filtro = b.dataset.filtro;
-    document.querySelectorAll('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    pintar();
-  }));
 
-  // Si ya entró antes en este navegador, carga directo
-  const guardada = leer(CLAVE_GUARDADA);
-  if (guardada) cargar(guardada);
+  // ---------- respuestas ----------
+  var datos={rsvps:[],canciones:[]}, filtro="si";
+  function fecha(iso){ const d=new Date(iso); return isNaN(d)?"":d.toLocaleDateString("es",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"}); }
+
+  function ocultarDatos(){ q("#conDatos").hidden=true; q("#cardRsvp").hidden=true; q("#cardCanc").hidden=true; }
+  function sinConexion(html){ q("#sinConexion").innerHTML=html; q("#sinConexion").hidden=false; q("#formClave").hidden=true; ocultarDatos(); }
+  function pedirClave(texto){ q("#avisoClave").textContent=texto||"Se pide una sola vez en este teléfono o computadora."; q("#formClave").hidden=false; q("#sinConexion").hidden=true; ocultarDatos(); }
+  q("#formClave").addEventListener("submit",e=>{ e.preventDefault(); const c=q("#clave").value.trim(); if(!c) return; guardar(KCLAVE,c); q("#clave").value=""; cargar(); });
+
+  async function cargar(){
+    if(!SCRIPT){
+      sinConexion('<b>Las respuestas aún no están conectadas.</b><ol>'+
+        '<li>Abre el Apps Script de la hoja de Sophie y pega el archivo <b>Code.gs</b>.</li>'+
+        '<li>Implementar → Gestionar implementaciones → ✏️ → Nueva versión.</li>'+
+        '<li>Pega la URL que termina en <b>/exec</b> en config.js.</li></ol>');
+      return;
+    }
+    const clave = leer(KCLAVE);
+    if(!clave) return pedirClave();
+    q("#estado").textContent="Cargando…"; q("#conDatos").hidden=false; q("#sinConexion").hidden=true; q("#formClave").hidden=true;
+    try{
+      const u=new URL(SCRIPT); u.searchParams.set("action","list"); u.searchParams.set("key",clave); u.searchParams.set("t",Date.now());
+      const j=await (await fetch(u.href)).json();
+      if(!j.ok){ if(j.error==="clave"){ guardar(KCLAVE,null); return pedirClave("La clave no es correcta. Escríbela de nuevo."); } throw new Error(j.error||"sin datos"); }
+      datos={rsvps:j.rsvps||[],canciones:j.canciones||[]};
+      pintar(); q("#estado").textContent="Actualizado "+new Date().toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"});
+    }catch(e){ sinConexion("No se pudieron cargar las respuestas. Revisa tu conexión y toca «Actualizar»."); }
+  }
+
+  function pintar(){
+    const R=datos.rsvps, si=R.filter(r=>r.asiste==="si"), no=R.filter(r=>r.asiste!=="si");
+    q("#rPersonas").textContent=si.reduce((a,r)=>a+(Number(r.personas)||0),0);
+    q("#rSi").textContent=si.length; q("#rNo").textContent=no.length; q("#rCanc").textContent=datos.canciones.length;
+    q("#cardRsvp").hidden=false; q("#cardCanc").hidden=false; pintarEnv();
+    const b=norm(q("#buscar").value);
+    const lista=(filtro==="si"?si:filtro==="no"?no:R).filter(r=>!b||norm(r.nombre).includes(b))
+      .sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
+    q("#listaRsvp").innerHTML = lista.length ? lista.map(r=>{
+      const ok=r.asiste==="si";
+      return '<div class="item'+(ok?"":" no")+'"><div><div class="nom">'+esc(r.nombre)+'</div><div class="det">'+fecha(r.fecha)+(r.puestos?' · enlace de '+esc(r.puestos)+' puestos':'')+'</div>'+
+        (r.mensaje?'<div class="msg">“'+esc(r.mensaje)+'”</div>':'')+'</div><div class="der"><div class="num">'+(ok?esc(r.personas)+'<div class="det">'+(Number(r.personas)===1?'persona':'personas')+'</div>':'No asistirá')+'</div>'+btnBorrar("rsvp",r.fecha,r.nombre)+'</div></div>';
+    }).join("") : '<p class="vacio">Todavía no hay respuestas aquí.</p>';
+    const Cn=[...datos.canciones].sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
+    q("#listaCanc").innerHTML = Cn.length ? Cn.map(c=>'<div class="item cancion"><div><div class="nom">'+esc(c.cancion)+'</div><div class="det">'+(c.artista?esc(c.artista)+' · ':'')+(c.nombre?'sugerida por '+esc(c.nombre):'')+'</div></div><div class="der">'+btnBorrar("cancion",c.fecha,c.cancion)+'</div></div>').join("") : '<p class="vacio">Todavía no hay canciones sugeridas.</p>';
+  }
+  function btnBorrar(tipo,f,texto){ return '<button type="button" class="borrar" data-tipo="'+tipo+'" data-fecha="'+esc(f)+'" data-texto="'+esc(texto)+'">🗑 Borrar</button>'; }
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest(".borrar"); if(!b||b.closest("#listaEnv")) return;
+    const d=b.dataset;
+    if(!confirm((d.tipo==="cancion"?"¿Borrar la canción «":"¿Borrar la respuesta de «")+d.texto+"»?\nSe borra también de la hoja de Google y no se puede deshacer.")) return;
+    b.disabled=true; b.textContent="Borrando…";
+    try{
+      const r=await fetch(SCRIPT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({action:"borrar",key:leer(KCLAVE)||"",tipo:d.tipo,fecha:d.fecha,texto:d.texto})});
+      const j=await r.json();
+      if(j.ok){ toast("Borrado"); cargar(); }
+      else{ toast(j.error==="accion"?"Falta actualizar el Apps Script":j.error==="no-encontrado"?"Ya no estaba en la hoja":"No se pudo borrar"); b.disabled=false; b.textContent="🗑 Borrar"; if(j.error==="no-encontrado") cargar(); }
+    }catch(err){ toast("No se pudo borrar"); b.disabled=false; b.textContent="🗑 Borrar"; }
+  });
+  document.querySelectorAll(".pestanas button").forEach(b=>b.onclick=()=>{ filtro=b.dataset.f; document.querySelectorAll(".pestanas button").forEach(x=>x.classList.toggle("on",x===b)); pintar(); });
+  q("#buscar").oninput=pintar;
+  q("#actualizar").onclick=cargar;
+  q("#copiarCanc").onclick=()=>copiar(datos.canciones.map((c,i)=>(i+1)+". "+c.cancion+(c.artista?" – "+c.artista:"")).join("\n"));
+  pintarEnv();
+  cargar();
+})();
 </script>
 </body>
 </html>

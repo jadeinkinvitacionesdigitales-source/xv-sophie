@@ -1,6 +1,5 @@
-// Dirección de la "Aplicación web" de Google Apps Script que guarda las confirmaciones.
-// Termina en /exec. Mientras esté vacía, el formulario abre un correo y el panel no muestra datos.
-// Cómo crearla: ver apps-script.gs
+// Aplicación web que guarda las confirmaciones y los puestos en Google Sheets.
 window.CONFIG = {
-  rsvpUrl: 'https://script.google.com/macros/s/AKfycbzZ5c2gm0g-fXj5uqVke_wLhfOlnby1bHzxWwSsnL6ULIo4wuryl6kUAcyzUHdO9H8U6w/exec'
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbwwNMVmajEUpD2ltwqObJVEPNIQtq5cF2nbMOPOxN58ZfBcMDFkz2pvJu0TsTPsu1Vvvg/exec',
+  puestosEnHoja: true
 };

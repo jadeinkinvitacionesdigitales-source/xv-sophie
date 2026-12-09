@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Confirmaciones | XV Sophie</title>
+<title>Confirmaciones y puestos | XV Sophie</title>
 <meta name="theme-color" content="#fbf5ee">
 <!-- Vista previa al compartir -->
 <meta property="og:type" content="website">
@@ -96,6 +96,10 @@
     .tabla { font-size: 14px; }
     .tabla th, .tabla td { padding: 10px 8px; }
   }
+  .asignacion { display: grid; gap: 6px; min-width: 155px; }
+  .asignacion label { display: grid; gap: 2px; font-size: 12px; }
+  .asignacion input { width: 100%; padding: 7px; font: 16px var(--f-sans); border: 1px solid var(--oliva); border-radius: 6px; }
+  .asignacion button { justify-self: start; }
 </style>
 </head>
 <body>
@@ -103,7 +107,7 @@
 <header class="panel-cabecera">
   <img class="faroles" src="img/faroles.webp" alt="">
   <p class="nombre">Sophie</p>
-  <h1>Confirmaciones</h1>
+  <h1>Confirmaciones y puestos</h1>
 </header>
 
 <main class="panel">
@@ -136,7 +140,9 @@
       <div class="cifra"><strong id="c-mensajes">0</strong><span>Mensajes</span></div>
     </div>
 
-    <h2>Respuestas</h2>
+    <h2>Respuestas y asignación de puestos</h2>
+    <p class="nota">Asigna la mesa y los puestos a cada grupo confirmado. Los cambios se guardan en este navegador y se incluyen al descargar la lista.</p>
+    <p id="aviso-puestos" class="nota" role="status"></p>
     <div class="chips" role="group" aria-label="Filtrar respuestas">
       <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
       <button type="button" data-filtro="Sí" aria-pressed="false">Asisten</button>
@@ -144,7 +150,7 @@
     </div>
     <div class="tabla-caja">
       <table class="tabla">
-        <thead><tr><th>Nombre</th><th>Respuesta</th><th class="num">Personas</th><th>Fecha</th></tr></thead>
+        <thead><tr><th>Nombre</th><th>Respuesta</th><th class="num">Personas</th><th>Fecha</th><th>Mesa y puestos</th></tr></thead>
         <tbody id="filas"></tbody>
       </table>
     </div>
@@ -158,6 +164,7 @@
 <script src="config.js"></script>
 <script>
   const CLAVE_GUARDADA = 'panel-xv-clave';
+  const PUESTOS_GUARDADOS = 'xv-sophie-asignaciones-v1';
   let respuestas = [];
   let filtro = 'todas';
 
@@ -170,6 +177,51 @@
       d.toLocaleTimeString('es-PA', { hour: 'numeric', minute: '2-digit' });
   }
   function avisar(texto) { $('aviso').textContent = texto; $('aviso').hidden = false; }
+
+  function asignaciones() {
+    return new Map(JSON.parse(localStorage.getItem(PUESTOS_GUARDADOS) || '[]'));
+  }
+
+  function claveInvitado(respuesta) {
+    return respuesta.nombre.trim().toLowerCase();
+  }
+
+  function editorPuestos(respuesta) {
+    const clave = claveInvitado(respuesta);
+    const form = document.createElement('form');
+    form.className = 'asignacion chips';
+    const campos = [['mesa', 'Mesa'], ['puestos', 'Puestos']].map(([nombre, titulo]) => {
+      const label = document.createElement('label');
+      label.textContent = titulo;
+      const input = document.createElement('input');
+      input.name = nombre;
+      input.maxLength = 40;
+      try { input.value = asignaciones().get(clave)?.[nombre] || ''; } catch {}
+      label.append(input);
+      form.append(label);
+      return input;
+    });
+    const boton = document.createElement('button');
+    boton.type = 'submit';
+    boton.textContent = 'Guardar';
+    form.append(boton);
+    form.addEventListener('submit', evento => {
+      evento.preventDefault();
+      const [mesa, puestos] = campos.map(campo => campo.value.trim());
+      try {
+        const datos = asignaciones();
+        if (mesa || puestos) datos.set(clave, { mesa, puestos });
+        else datos.delete(clave);
+        localStorage.setItem(PUESTOS_GUARDADOS, JSON.stringify([...datos]));
+        $('aviso-puestos').textContent = 'Asignación guardada para ' + respuesta.nombre + '.';
+        boton.textContent = 'Guardado';
+      } catch {
+        $('aviso-puestos').textContent = 'Este navegador no pudo guardar la asignación.';
+      }
+    });
+    form.addEventListener('input', () => { boton.textContent = 'Guardar'; });
+    return form;
+  }
 
   // Deja solo la última respuesta de cada nombre
   function ultimas(filas) {
@@ -191,7 +243,7 @@
     const tbody = $('filas');
     tbody.innerHTML = '';
     const lista = filtro === 'todas' ? respuestas : respuestas.filter(r => r.asistira === filtro);
-    if (!lista.length) tbody.innerHTML = '<tr><td colspan="4" class="vacio">Todavía no hay respuestas aquí.</td></tr>';
+    if (!lista.length) tbody.innerHTML = '<tr><td colspan="5" class="vacio">Todavía no hay respuestas aquí.</td></tr>';
     lista.forEach(r => {
       const tr = document.createElement('tr');
       const tdN = document.createElement('td'); tdN.textContent = r.nombre;
@@ -202,7 +254,10 @@
       tdE.append(e);
       const tdP = document.createElement('td'); tdP.className = 'num'; tdP.textContent = r.asistira === 'Sí' ? r.personas : '—';
       const tdF = document.createElement('td'); tdF.className = 'fecha-celda'; tdF.textContent = fechaCorta(r.fecha);
-      tr.append(tdN, tdE, tdP, tdF);
+      const tdA = document.createElement('td');
+      if (r.asistira === 'Sí') tdA.append(editorPuestos(r));
+      else tdA.textContent = '—';
+      tr.append(tdN, tdE, tdP, tdF, tdA);
       tbody.append(tr);
     });
 
@@ -241,8 +296,14 @@
   // Descarga la lista como archivo para Excel / Google Sheets
   function descargar() {
     const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const filas = [['Nombre', 'Asistirá', 'Personas', 'Mensaje', 'Fecha']]
-      .concat(respuestas.map(r => [r.nombre, r.asistira, r.asistira === 'Sí' ? r.personas : 0, r.mensaje, fechaCorta(r.fecha)]));
+    let datos;
+    try { datos = asignaciones(); } catch { datos = new Map(); }
+    const filas = [['Nombre', 'Asistirá', 'Personas', 'Mensaje', 'Fecha', 'Mesa', 'Puestos']]
+      .concat(respuestas.map(r => {
+        const asiste = r.asistira === 'Sí';
+        const asignacion = asiste ? datos.get(claveInvitado(r)) : undefined;
+        return [r.nombre, r.asistira, asiste ? r.personas : 0, r.mensaje, fechaCorta(r.fecha), asignacion?.mesa, asignacion?.puestos];
+      }));
     const csv = '﻿' + filas.map(f => f.map(esc).join(';')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));

@@ -141,7 +141,7 @@
     </div>
 
     <h2>Respuestas y asignación de puestos</h2>
-    <p class="nota">Asigna la mesa y los puestos a cada grupo confirmado. Los cambios se guardan en este navegador y se incluyen al descargar la lista.</p>
+    <p class="nota">Asigna la mesa y los puestos a cada grupo confirmado. Los cambios guardados se incluyen al descargar la lista.</p>
     <p id="aviso-puestos" class="nota" role="status"></p>
     <div class="chips" role="group" aria-label="Filtrar respuestas">
       <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
@@ -166,6 +166,8 @@
   const CLAVE_GUARDADA = 'panel-xv-clave';
   const PUESTOS_GUARDADOS = 'xv-sophie-asignaciones-v1';
   let respuestas = [];
+  let claveActiva = '';
+  const guardaEnHoja = () => Boolean(window.CONFIG?.puestosEnHoja);
   let filtro = 'todas';
 
   const $ = id => document.getElementById(id);
@@ -196,7 +198,8 @@
       const input = document.createElement('input');
       input.name = nombre;
       input.maxLength = 40;
-      try { input.value = asignaciones().get(clave)?.[nombre] || ''; } catch {}
+      if (guardaEnHoja()) input.value = respuesta[nombre] ?? '';
+      else { try { input.value = asignaciones().get(clave)?.[nombre] || ''; } catch {} }
       label.append(input);
       form.append(label);
       return input;
@@ -205,18 +208,28 @@
     boton.type = 'submit';
     boton.textContent = 'Guardar';
     form.append(boton);
-    form.addEventListener('submit', evento => {
+    form.addEventListener('submit', async evento => {
       evento.preventDefault();
       const [mesa, puestos] = campos.map(campo => campo.value.trim());
+      boton.disabled = true;
       try {
-        const datos = asignaciones();
-        if (mesa || puestos) datos.set(clave, { mesa, puestos });
-        else datos.delete(clave);
-        localStorage.setItem(PUESTOS_GUARDADOS, JSON.stringify([...datos]));
+        if (guardaEnHoja()) {
+          const body = new URLSearchParams({ accion: 'puestos', clave: claveActiva, nombre: respuesta.nombre, mesa, puestos });
+          const resultado = await fetch(CONFIG.rsvpUrl, { method: 'POST', body });
+          if (!resultado.ok || !(await resultado.json()).ok) throw new Error('Guardado rechazado');
+          Object.assign(respuesta, { mesa, puestos });
+        } else {
+          const datos = asignaciones();
+          if (mesa || puestos) datos.set(clave, { mesa, puestos });
+          else datos.delete(clave);
+          localStorage.setItem(PUESTOS_GUARDADOS, JSON.stringify([...datos]));
+        }
         $('aviso-puestos').textContent = 'Asignación guardada para ' + respuesta.nombre + '.';
         boton.textContent = 'Guardado';
       } catch {
-        $('aviso-puestos').textContent = 'Este navegador no pudo guardar la asignación.';
+        $('aviso-puestos').textContent = 'No se pudo guardar la asignación. Inténtalo de nuevo.';
+      } finally {
+        boton.disabled = false;
       }
     });
     form.addEventListener('input', () => { boton.textContent = 'Guardar'; });
@@ -281,6 +294,7 @@
       const r = await fetch(CONFIG.rsvpUrl + '?clave=' + encodeURIComponent(clave));
       const json = await r.json();
       if (!json.ok) { avisar('Clave incorrecta.'); return false; }
+      claveActiva = clave;
       respuestas = ultimas(json.filas || []);
       $('entrar').hidden = true;
       $('datos').hidden = false;
@@ -301,7 +315,7 @@
     const filas = [['Nombre', 'Asistirá', 'Personas', 'Mensaje', 'Fecha', 'Mesa', 'Puestos']]
       .concat(respuestas.map(r => {
         const asiste = r.asistira === 'Sí';
-        const asignacion = asiste ? datos.get(claveInvitado(r)) : undefined;
+        const asignacion = asiste ? (guardaEnHoja() ? r : datos.get(claveInvitado(r))) : undefined;
         return [r.nombre, r.asistira, asiste ? r.personas : 0, r.mensaje, fechaCorta(r.fecha), asignacion?.mesa, asignacion?.puestos];
       }));
     const csv = '﻿' + filas.map(f => f.map(esc).join(';')).join('\r\n');
@@ -321,6 +335,7 @@
   $('recargar').addEventListener('click', () => cargar(leer(CLAVE_GUARDADA) || $('clave').value.trim()));
   $('descargar').addEventListener('click', descargar);
   $('salir').addEventListener('click', () => {
+    claveActiva = '';
     guardar(CLAVE_GUARDADA, null);
     $('datos').hidden = true; $('entrar').hidden = false; $('clave').value = '';
   });

@@ -4,5 +4,5 @@ window.INVITACION = {
   nombre: 'Sophie',
   fechaTexto: 'Sábado 30 de enero de 2027',
   hora: '7:30 p. m.',
-  scriptUrl: 'https://script.google.com/macros/s/AKfycbyfn9oKRXbQszrnRchfdq3oJ1KaJ8mGQS747pGTR0oFMeO3Id0cVK11Qb9aaKOQWHK1QQ/exec'
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbx301ClnrRwrPnZeXBND-7UebOj9ZpWTN8pkNZksI2Nxw5YYhstLq-h0A8IITUu6BlNLQ/exec'
 };
